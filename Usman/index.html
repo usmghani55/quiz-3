@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Array Manipulation</title>
+</head>
+<body>
+    <h2>Color Array Operations</h2>
+    <div id="output"></div>
+
+    <script>
+        
+        let colors = ["Red", "Green", "Blue", "Yellow"];
+
+    
+        function displayArray(message) {
+            document.getElementById("output").innerHTML += `<p>${message}: [${colors.join(", ")}]</p>`;
+        
+        displayArray("Initial array");
+
+        let colorToAddBeginning = prompt("Enter a color to add at the beginning:");
+        colors.unshift(colorToAddBeginning);
+        displayArray("After adding color to the beginning");
+
+        
+        let colorToAddEnd = prompt("Enter a color to add at the end:");
+        colors.push(colorToAddEnd);
+        displayArray("After adding color to the end");
+
+    
+        colors.unshift("Purple", "Orange");
+        displayArray("After adding two colors to the beginning");
+
+    
+        colors.shift();
+        displayArray("After deleting the first color");
+
+        
+        colors.pop();
+        displayArray("After deleting the last color");
+
+
+        let indexToAdd = parseInt(prompt("At which index do you want to add a color?"));
+        let colorToAdd = prompt("Enter the color to add at that index:");
+        if (indexToAdd >= 0 && indexToAdd <= colors.length) {
+            colors.splice(indexToAdd, 0, colorToAdd);
+            displayArray(`After adding color at index ${indexToAdd}`);
+        } else {
+            alert("Invalid index!");
+        }
+
+    
+        let indexToDelete = parseInt(prompt("At which index do you want to delete color(s)?"));
+        let numberOfColorsToDelete = parseInt(prompt("How many colors do you want to delete?"));
+        if (indexToDelete >= 0 && indexToDelete < colors.length && numberOfColorsToDelete > 0) {
+            colors.splice(indexToDelete, numberOfColorsToDelete);
+            displayArray(`After deleting ${numberOfColorsToDelete} color(s) from index ${indexToDelete}`);
+        } else {
+            alert("Invalid input for deletion!");
+        }
+    </script>
+</body>
+</html>
